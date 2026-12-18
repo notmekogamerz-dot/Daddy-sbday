@@ -1,0 +1,741 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Daddy ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080808;
+  color: white;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+.gold { color: #e8c36a; }
+
+.btn {
+  background: linear-gradient(135deg,#f5d77f,#a77a24);
+  border: none;
+  color: #100c05;
+  padding: 14px 27px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 20px #d6aa4b;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,.9);
+  z-index: 10;
+  border-bottom: 1px solid #80652c;
+}
+
+.logo {
+  color: #e8c36a;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+nav button {
+  background: transparent;
+  border: 1px solid #e8c36a;
+  color: #e8c36a;
+  padding: 10px 17px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+/* OPENING CEREMONY */
+
+#opening {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: radial-gradient(circle,#38270e,#080808 75%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: opacity 1s, visibility 1s;
+}
+
+.opening-content {
+  width: 95%;
+  max-width: 650px;
+  padding: 20px;
+}
+
+.crown {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.opening-small {
+  color: #e8c36a;
+  letter-spacing: 5px;
+  font-size: 12px;
+}
+
+#opening h1 {
+  font-size: clamp(38px,8vw,70px);
+  color: #f5d77f;
+  margin: 20px 0;
+  text-shadow: 0 0 25px #c99a36;
+}
+
+#opening h2 {
+  color: white;
+  font-size: 25px;
+}
+
+.opening-text {
+  color: #c9b98e;
+  margin: 20px 0;
+}
+
+.ribbon-area {
+  margin: 45px auto 30px;
+  max-width: 450px;
+}
+
+.ribbon {
+  height: 65px;
+  background: linear-gradient(180deg,#fce8a1,#c99a36,#89601c);
+  box-shadow: 0 0 30px #c99a36;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px;
+  transition: 1s;
+  overflow: hidden;
+}
+
+.ribbon span {
+  font-size: 35px;
+}
+
+.ribbon.cut {
+  animation: ribbonCut 1.3s forwards;
+}
+
+@keyframes ribbonCut {
+  0% { transform: scaleX(1); opacity:1; }
+  50% { transform: scaleX(.8) rotate(4deg); }
+  100% { transform: scaleX(0) translateY(80px); opacity:0; }
+}
+
+.cut-text {
+  color: #e8c36a;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+#opening.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* MAIN WEBSITE */
+
+section {
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: radial-gradient(ellipse at center,#3b2910,#100c08 50%,#050505);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero small {
+  color: #e8c36a;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(45px,10vw,100px);
+  color: #f5d77f;
+  text-shadow: 0 0 35px #b88935;
+  animation: glow 3s infinite alternate;
+}
+
+.hero h2 {
+  font-size: clamp(25px,5vw,43px);
+  margin: 12px;
+}
+
+.hero p {
+  color: #d4c8a8;
+  margin: 20px 0 35px;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 15px #b88935; }
+  to { text-shadow: 0 0 45px #f8d77d; }
+}
+
+.stars {
+  position: absolute;
+  color: #e8c36a;
+  animation: float 5s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); opacity:.4; }
+  50% { transform: translateY(-35px); opacity:1; }
+}
+
+.heading {
+  font-size: clamp(32px,6vw,48px);
+  color: #e8c36a;
+  margin-bottom: 18px;
+}
+
+.subheading {
+  color: #aaa;
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+/* MESSAGE */
+
+.message {
+  max-width: 750px;
+  margin: auto;
+  padding: 35px;
+  border: 1px solid #9d7835;
+  border-radius: 18px;
+  background: linear-gradient(145deg,#1b160c,#090909);
+  line-height: 2;
+  color: #e6ddc9;
+  font-size: 18px;
+}
+
+/* PHOTO GALLERY */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.photo {
+  border: 1px solid #94712e;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #17130b;
+  padding-bottom: 15px;
+}
+
+.photo img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+}
+
+.photo p {
+  color: #e8c36a;
+  margin: 15px;
+}
+
+.photo input {
+  width: 90%;
+  font-size: 12px;
+  color: white;
+}
+
+/* CAKE */
+
+.cake {
+  font-size: 100px;
+  cursor: pointer;
+  display: inline-block;
+  transition: .3s;
+  filter: drop-shadow(0 0 20px #c99a38);
+}
+
+.cake:hover { transform: scale(1.15); }
+
+.surprise {
+  margin-top: 20px;
+  color: #f5d77f;
+  font-size: 22px;
+  line-height: 1.8;
+  min-height: 60px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 40px 15px;
+  background: #100d08;
+  color: #c9a75d;
+  text-align: center;
+  line-height: 2;
+  border-top: 1px solid #80652c;
+}
+
+/* CONFETTI */
+
+.confetti {
+  position: fixed;
+  top: -15px;
+  width: 9px;
+  height: 13px;
+  z-index: 1000;
+  pointer-events: none;
+  animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity:0;
+  }
+}
+
+@media(max-width:600px) {
+  nav { padding: 13px; }
+  .logo { font-size: 16px; }
+  nav button { padding: 9px 13px; font-size: 12px; }
+  .message { padding: 22px; font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- GRAND OPENING -->
+
+<div id="opening">
+  <div class="opening-content">
+
+    <div class="crown">👑</div>
+
+    <p class="opening-small">
+      A SPECIAL CELEBRATION
+    </p>
+
+    <h1>WELCOME DADDY</h1>
+
+    <h2>❤️ HAPPY BIRTHDAY ❤️</h2>
+
+    <p class="opening-text">
+      A beautiful celebration awaits you!
+    </p>
+
+    <div class="ribbon-area">
+      <div class="ribbon" id="ribbon">
+        <span>✂️</span>
+        <span>✂️</span>
+      </div>
+
+      <p class="cut-text">
+        CUT THE RIBBON TO BEGIN
+      </p>
+    </div>
+
+    <button class="btn" onclick="cutRibbon()">
+      ✂️ CUT THE RIBBON
+    </button>
+
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <div class="logo">★ DADDY'S DAY</div>
+
+  <button onclick="toggleMusic()" id="musicBtn">
+    ♫ Play Music
+  </button>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+  <span class="stars" style="top:15%;left:12%">✦</span>
+  <span class="stars" style="top:30%;right:15%">✧</span>
+  <span class="stars" style="bottom:20%;left:20%">✦</span>
+  <span class="stars" style="bottom:25%;right:12%">✧</span>
+
+  <small>A SPECIAL DAY FOR SOMEONE SPECIAL</small>
+
+  <h1>HAPPY BIRTHDAY</h1>
+
+  <h2>Dear <span class="gold">DADDY ❤️</span></h2>
+
+  <p>Today is all about celebrating YOU!</p>
+
+  <button class="btn" onclick="celebrate()">
+    ✨ LET'S CELEBRATE
+  </button>
+
+  <p style="margin-top:60px;font-size:13px;letter-spacing:3px">
+    SCROLL DOWN ↓
+  </p>
+
+</section>
+
+<!-- MESSAGE -->
+
+<section>
+
+  <h2 class="heading">A MESSAGE FOR DADDY</h2>
+
+  <p class="subheading">
+    Some words from the heart ❤️
+  </p>
+
+  <div class="message">
+
+    Dear Daddy,<br><br>
+
+    You are my biggest inspiration, my strength
+    and one of the greatest blessings in my life.
+
+    Thank you for every sacrifice, every lesson,
+    every smile and every moment you have given me.
+
+    I may not always express it, but I am truly
+    grateful to have you as my father.
+
+    <br><br>
+
+    May your life always be filled with happiness,
+    good health, success and endless blessings.
+
+    <br><br>
+
+    <strong class="gold">
+      I LOVE YOU DADDY! ❤️
+    </strong>
+
+  </div>
+
+</section>
+
+<!-- MEMORIES -->
+
+<section>
+
+  <h2 class="heading">OUR BEAUTIFUL MEMORIES</h2>
+
+  <p class="subheading">
+    Every picture tells a beautiful story.
+    Add your favourite photographs below!
+  </p>
+
+  <div class="gallery">
+
+    <div class="photo">
+      <img id="img1"
+      src="https://placehold.co/500x350/17130b/e8c36a?text=Our+Memory"
+      alt="Memory 1">
+
+      <p>Beautiful Memories ❤️</p>
+
+      <input type="file" accept="image/*"
+      onchange="loadPhoto(event,'img1')">
+    </div>
+
+    <div class="photo">
+      <img id="img2"
+      src="https://placehold.co/500x350/17130b/e8c36a?text=Special+Moments"
+      alt="Memory 2">
+
+      <p>Special Moments ✨</p>
+
+      <input type="file" accept="image/*"
+      onchange="loadPhoto(event,'img2')">
+    </div>
+
+    <div class="photo">
+      <img id="img3"
+      src="https://placehold.co/500x350/17130b/e8c36a?text=Family+Time"
+      alt="Memory 3">
+
+      <p>Family Time ❤️</p>
+
+      <input type="file" accept="image/*"
+      onchange="loadPhoto(event,'img3')">
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CAKE SURPRISE -->
+
+<section>
+
+  <h2 class="heading">A LITTLE SURPRISE 🎁</h2>
+
+  <p class="subheading">
+    Daddy, this little celebration is just for you!
+  </p>
+
+  <div class="cake" onclick="cakeSurprise()">
+    🎂
+  </div>
+
+  <div class="surprise" id="surprise">
+    Tap the cake for a special surprise!
+  </div>
+
+</section>
+
+<!-- FINAL WISH -->
+
+<section style="background:radial-gradient(#30210c,#080808 70%)">
+
+  <h2 class="heading">ONCE AGAIN...</h2>
+
+  <h1 style="font-size:clamp(40px,9vw,75px);color:#f5d77f">
+    HAPPY BIRTHDAY
+  </h1>
+
+  <h2 style="font-size:38px;margin:20px">
+    DADDY ❤️
+  </h2>
+
+  <p style="color:#d4c8a8;line-height:2">
+    You deserve all the happiness in the world.<br>
+    With love, from your child. ❤️
+  </p>
+
+  <button class="btn" onclick="celebrate()" style="margin-top:30px">
+    🎉 CELEBRATE AGAIN
+  </button>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  Made with ❤️ especially for Daddy<br>
+
+  A little website, a lifetime of love.
+
+  <br> © 2026
+
+</footer>
+
+<script>
+
+// MUSIC SYSTEM
+
+let audioCtx;
+let musicPlaying = false;
+let musicTimer;
+let noteIndex = 0;
+
+const melody = [
+  392,440,494,440,392,330,
+  349,392,440,392,349,294,
+  330,392,440,494,440,392
+];
+
+function toggleMusic() {
+
+  const btn = document.getElementById("musicBtn");
+
+  if (!audioCtx) {
+    audioCtx = new (
+      window.AudioContext ||
+      window.webkitAudioContext
+    )();
+  }
+
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+
+  if (musicPlaying) {
+
+    clearInterval(musicTimer);
+
+    musicPlaying = false;
+    btn.innerText = "♫ Play Music";
+
+  } else {
+
+    musicPlaying = true;
+    btn.innerText = "♫ Pause Music";
+
+    playMelody();
+
+    musicTimer = setInterval(playMelody,350);
+  }
+}
+
+function playMelody() {
+
+  if (!musicPlaying || !audioCtx) return;
+
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  osc.type = "sine";
+
+  osc.frequency.value =
+    melody[noteIndex % melody.length];
+
+  gain.gain.setValueAtTime(
+    0.0001,
+    audioCtx.currentTime
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.07,
+    audioCtx.currentTime + .05
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,
+    audioCtx.currentTime + .3
+  );
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start();
+  osc.stop(audioCtx.currentTime + .32);
+
+  noteIndex++;
+}
+
+// RIBBON CUTTING CEREMONY
+
+function cutRibbon() {
+
+  const ribbon = document.getElementById("ribbon");
+
+  ribbon.classList.add("cut");
+
+  // Start background music
+  if (!musicPlaying) {
+    toggleMusic();
+  }
+
+  celebrate();
+
+  setTimeout(() => {
+
+    document.getElementById("opening")
+    .classList.add("hide");
+
+    window.scrollTo(0,0);
+
+  },1400);
+
+}
+
+// CONFETTI CELEBRATION
+
+function celebrate() {
+
+  for (let i = 0; i < 130; i++) {
+
+    const piece = document.createElement("div");
+
+    piece.className = "confetti";
+
+    piece.style.left = Math.random()*100 + "vw";
+
+    piece.style.background = [
+      "#f5d77f",
+      "#ffffff",
+      "#d4a63e",
+      "#b8860b"
+    ][Math.floor(Math.random()*4)];
+
+    piece.style.animationDuration =
+      (2+Math.random()*3)+"s";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => {
+      piece.remove();
+    },5000);
+
+  }
+
+}
+
+// CAKE SURPRISE
+
+function cakeSurprise() {
+
+  document.getElementById("surprise").innerHTML =
+    "🎉 HAPPY BIRTHDAY DADDY! ❤️<br>" +
+    "You are the best! May all your wishes come true!";
+
+  celebrate();
+
+}
+
+// PHOTO UPLOAD
+
+function loadPhoto(event,id) {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+
+    document.getElementById(id).src =
+      e.target.result;
+
+  };
+
+  reader.readAsDataURL(file);
+
+}
+
+</script>
+
+</body>
+</html>
